@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Subir CSV SII</title>
+</head>
+<body>
+
+<h1>Subir CSV SII</h1>
+
+{% if messages %}
+  <ul>
+    {% for m in messages %}
+      <li>{{ m }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+
+  <p>
+    <label>Empresa:</label><br>
+    {{ form.empresa }}
+  </p>
+
+  <p>
+    <label>Tipo:</label><br>
+    {{ form.tipo }}
+  </p>
+
+  <p>
+    <label>Año:</label><br>
+    {{ form.periodo_anio }}
+  </p>
+
+  <p>
+    <label>Mes:</label><br>
+    {{ form.periodo_mes }}
+  </p>
+
+  <p>
+    <label>Archivo CSV:</label><br>
+    {{ form.archivo }}
+  </p>
+
+  <button type="submit">Subir</button>
+</form>
+
+</body>
+</html>

@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block content %}
+<h1>Compras SII – Staging</h1>
+
+<p><strong>Empresa:</strong> {{ empresa }}</p>
+<hr>
+
+<form method="get" style="margin-bottom: 15px;">
+  <label>Estado contable:</label>
+  <select name="estado_contable" onchange="this.form.submit()">
+    <option value="">-- Todos --</option>
+    {% for val, label in estado_contable_choices %}
+      <option value="{{ val }}" {% if request.GET.estado_contable == val %}selected{% endif %}>{{ label }}</option>
+    {% endfor %}
+  </select>
+</form>
+
+<!-- ✅ Acciones masivas: marcar LISTO / PENDIENTE -->
+<form method="post" action="{% url 'sii_compras_marcar_listo' %}" style="margin-bottom: 12px;">
+  {% csrf_token %}
+  <input type="hidden" name="accion" id="accion_listo" value="LISTO">
+
+  <button type="submit" onclick="document.getElementById('accion_listo').value='LISTO'">
+    Marcar LISTO (seleccionados)
+  </button>
+
+  <button type="submit" onclick="document.getElementById('accion_listo').value='PENDIENTE'">
+    Marcar PENDIENTE (seleccionados)
+  </button>
+
+  <small style="margin-left:10px;">(LISTO solo si pasa validación)</small>
+
+  <!-- checkboxes se leen por name="documento_ids" -->
+  <div style="display:none;"></div>
+</form>
+
+<!-- ✅ Contabilización masiva -->
+<form method="post" action="{% url 'sii_contabilizar_compras_masivo' %}" style="margin-bottom: 12px;">
+  {% csrf_token %}
+
+  <div style="margin-bottom:8px;">
+    <select name="cuenta_gasto_o_activo_id" required>
+      <option value="">Gasto / Activo</option>
+      {% for c in cuentas %}
+        <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="cuenta_iva_credito_id" required>
+      <option value="">IVA Crédito</option>
+      {% for c in cuentas %}
+        <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="cuenta_proveedor_id" required>
+      <option value="">Proveedor</option>
+      {% for c in cuentas %}
+        <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Contabilizar seleccionados</button>
+  </div>
+
+  <!-- Los mismos checkboxes se “repiten” en tabla, pero este form también los necesita.
+       Solución simple: duplicamos checkboxes vía JS al enviar. -->
+  <input type="hidden" name="documento_ids" id="bulk_ids" value="">
+</form>
+
+<script>
+  // Copia los checkboxes seleccionados al hidden bulk_ids (para el form masivo)
+  function getSelectedIds() {
+    const checks = document.querySelectorAll('input[name="documento_ids_chk"]:checked');
+    return Array.from(checks).map(x => x.value);
+  }
+
+  // Antes de enviar el form masivo
+  document.addEventListener("submit", function (ev) {
+    const form = ev.target;
+    if (form.action.includes("contabilizar-masivo") || form.action.includes("contabilizar_masivo")) {
+      const ids = getSelectedIds();
+      document.getElementById("bulk_ids").value = ids.join(",");
+      if (ids.length === 0) {
+        ev.preventDefault();
+        alert("No seleccionaste documentos.");
+      }
+    }
+  });
+
+  // Para el form de marcar listo/pendiente: lo manejamos por inputs reales en tabla
+  document.addEventListener("submit", function (ev) {
+    const form = ev.target;
+    if (form.action.includes("marcar-listo") || form.action.includes("marcar_listo")) {
+      // borramos inputs previos
+      form.querySelectorAll('input[name="documento_ids"]').forEach(x => x.remove());
+      const ids = getSelectedIds();
+      if (ids.length === 0) {
+        ev.preventDefault();
+        alert("No seleccionaste documentos.");
+        return;
+      }
+      ids.forEach(id => {
+        const inp = document.createElement("input");
+        inp.type = "hidden";
+        inp.name = "documento_ids";
+        inp.value = id;
+        form.appendChild(inp);
+      });
+    }
+  });
+</script>
+
+<table border="1" cellpadding="6" cellspacing="0" width="100%">
+  <thead>
+    <tr>
+      <th>
+        Sel.
+      </th>
+      <th>Fecha</th>
+      <th>Proveedor</th>
+      <th>Documento</th>
+      <th>Neto</th>
+      <th>Exento</th>
+      <th>IVA</th>
+      <th>Total</th>
+      <th>Estado</th>
+      <th>Estado contable</th>
+      <th>Validación</th>
+      <th>Contabilizar 1x</th>
+    </tr>
+  </thead>
+
+  <tbody>
+  {% for d in documentos %}
+    <tr>
+      <td align="center">
+        {% if d.estado_contable != "CONTABILIZADO" %}
+          <input type="checkbox" name="documento_ids_chk" value="{{ d.id }}">
+        {% else %}
+          —
+        {% endif %}
+      </td>
+
+      <td>{{ d.fecha_emision }}</td>
+
+      <td>
+        {{ d.auxiliar_empresa.auxiliar.razon_social }}<br>
+        <small>{{ d.auxiliar_empresa.auxiliar.rut }}</small>
+      </td>
+
+      <td>{{ d.tipo_documento.codigo_sii }}-{{ d.folio }}</td>
+
+      <td align="right">{{ d.neto|intcomma }}</td>
+      <td align="right">{{ d.exento|intcomma }}</td>
+      <td align="right">{{ d.iva|intcomma }}</td>
+      <td align="right"><strong>{{ d.total|intcomma }}</strong></td>
+
+      <td>{{ d.estado }}</td>
+      <td>{{ d.estado_contable }}</td>
+
+      <td>
+        {% if d.puede_contabilizar %}
+          ✅ OK
+        {% else %}
+          <div style="color:#b00020; font-weight:600;">❌ Bloqueado</div>
+          <ul style="margin:6px 0 0 16px; color:#b00020;">
+            {% for e in d.errores_validacion %}
+              <li>{{ e }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </td>
+
+      <td>
+        {% if d.estado_contable == "CONTABILIZADO" %}
+          ✅ #{{ d.comprobante.numero }}
+        {% else %}
+          <form method="post" action="{% url 'sii_contabilizar_compra' d.id %}">
+            {% csrf_token %}
+
+            <div style="margin-bottom:6px;">
+              <select name="cuenta_gasto_o_activo_id" required {% if not d.puede_contabilizar %}disabled{% endif %}>
+                <option value="">Gasto / Activo</option>
+                {% for c in cuentas %}
+                  <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div style="margin-bottom:6px;">
+              <select name="cuenta_iva_credito_id" required {% if not d.puede_contabilizar %}disabled{% endif %}>
+                <option value="">IVA Crédito</option>
+                {% for c in cuentas %}
+                  <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <div style="margin-bottom:6px;">
+              <select name="cuenta_proveedor_id" required {% if not d.puede_contabilizar %}disabled{% endif %}>
+                <option value="">Proveedor</option>
+                {% for c in cuentas %}
+                  <option value="{{ c.id }}">{{ c.codigo }} - {{ c.nombre }}</option>
+                {% endfor %}
+              </select>
+            </div>
+
+            <button type="submit" {% if not d.puede_contabilizar %}disabled{% endif %}>
+              Contabilizar
+            </button>
+          </form>
+        {% endif %}
+      </td>
+    </tr>
+  {% empty %}
+    <tr>
+      <td colspan="12">No hay documentos.</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

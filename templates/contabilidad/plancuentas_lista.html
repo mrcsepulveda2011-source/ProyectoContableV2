@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Plan de Cuentas - {{ empresa.razon_social }}</h2>
+
+  <div style="margin: 10px 0;">
+    <a href="{% url 'empresa_menu' %}">← Volver</a>
+  </div>
+
+  {% if cuentas %}
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+      <thead>
+        <tr>
+          <th style="text-align:left;">Código</th>
+          <th style="text-align:left;">Cuenta</th>
+          <th style="text-align:left;">Tipo</th>
+          <th style="text-align:left;">Naturaleza</th>
+          <th style="text-align:center;">Nivel</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in cuentas %}
+          <tr>
+            <td>{{ c.codigo }}</td>
+            <td>
+              {% if c.nivel|default:1 > 1 %}
+                <span style="display:inline-block; width: {{ c.nivel|add:"-1" }}em;"></span>
+              {% endif %}
+              {{ c.nombre }}
+            </td>
+            <td>{{ c.tipo }}</td>
+            <td>{{ c.naturaleza }}</td>
+            <td style="text-align:center;">{{ c.nivel }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p style="margin-top: 10px;">
+      Total cuentas activas: <strong>{{ cuentas|length }}</strong>
+    </p>
+  {% else %}
+    <p>No hay cuentas para esta empresa.</p>
+  {% endif %}
+{% endblock %}

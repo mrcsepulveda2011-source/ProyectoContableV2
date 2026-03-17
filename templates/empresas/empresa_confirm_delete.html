@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <title>Eliminar empresa</title>
+</head>
+<body>
+
+<h2>Eliminar empresa</h2>
+
+<p>
+    ¿Seguro que quieres eliminar
+    <b>{{ empresa.razon_social }}</b> ({{ empresa.rut }})?
+</p>
+
+<!-- BORRADO NORMAL (PROTEGIDO) -->
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">
+        Sí, eliminar
+    </button>
+    <a href="{% url 'home' %}">Cancelar</a>
+</form>
+
+<hr>
+
+<!-- BORRADO TOTAL (SOLO PRUEBA) -->
+<form method="post" action="{% url 'empresa_eliminar_con_todo' empresa.id %}">
+    {% csrf_token %}
+    <button type="submit" style="background:red;color:white;">
+        Borrar con todo (SOLO PRUEBA)
+    </button>
+</form>
+
+</body>
+</html>

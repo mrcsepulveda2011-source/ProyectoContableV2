@@ -1,0 +1,98 @@
+
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Archivos SII</title>
+
+<style>
+body{
+    font-family: Arial;
+}
+
+table{
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th,td{
+    border:1px solid #ccc;
+    padding:6px;
+}
+
+th{
+    background:#eee;
+}
+
+.menu{
+    margin-bottom:20px;
+}
+
+.boton{
+    padding:6px 10px;
+    background:#eee;
+    border:1px solid #999;
+    text-decoration:none;
+    margin-right:5px;
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Archivos SII</h1>
+
+<div class="menu">
+<a class="boton" href="/sii/upload/">Subir CSV</a>
+</div>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Empresa</th>
+<th>Tipo</th>
+<th>Periodo</th>
+<th>Estado</th>
+<th>Acción</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for a in archivos %}
+
+<tr>
+
+<td>{{ a.id }}</td>
+
+<td>{{ a.empresa }}</td>
+
+<td>{{ a.tipo }}</td>
+
+<td>{{ a.periodo_anio }}-{{ a.periodo_mes }}</td>
+
+<td>{{ a.estado }}</td>
+
+<td>
+<a class="boton" href="/sii/{{ a.id }}/map/">Mapear</a>
+</td>
+
+</tr>
+
+{% empty %}
+
+<tr>
+<td colspan="6">No hay archivos cargados</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</body>
+</html>

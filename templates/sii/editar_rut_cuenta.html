@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar RUT Cuenta</title>
+</head>
+<body>
+    <h1>Editar mapeo RUT - Cuenta</h1>
+
+    <p><strong>RUT:</strong> {{ registro.rut }}</p>
+    <p><strong>Nombre actual:</strong> {{ registro.nombre }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            <label for="{{ form.rut.id_for_label }}">RUT</label><br>
+            {{ form.rut }}
+            {% if form.rut.errors %}
+                <div style="color:red;">{{ form.rut.errors }}</div>
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div>
+            <label for="{{ form.nombre.id_for_label }}">Nombre</label><br>
+            {{ form.nombre }}
+            {% if form.nombre.errors %}
+                <div style="color:red;">{{ form.nombre.errors }}</div>
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div>
+            <label for="{{ form.cuenta_contable.id_for_label }}">Cuenta contable</label><br>
+            {{ form.cuenta_contable }}
+            {% if form.cuenta_contable.errors %}
+                <div style="color:red;">{{ form.cuenta_contable.errors }}</div>
+            {% endif %}
+        </div>
+
+        <br>
+
+        <div>
+            <label for="{{ form.activo.id_for_label }}">Activo</label>
+            {{ form.activo }}
+            {% if form.activo.errors %}
+                <div style="color:red;">{{ form.activo.errors }}</div>
+            {% endif %}
+        </div>
+
+        <br>
+
+        <button type="submit">Guardar cambios</button>
+        <a href="{% url 'sii:listado_rut_cuentas' %}">Volver</a>
+    </form>
+</body>
+</html>

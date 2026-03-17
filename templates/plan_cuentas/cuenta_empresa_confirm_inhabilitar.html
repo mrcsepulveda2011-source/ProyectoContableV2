@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Inhabilitar cuenta</h1>
+
+<p>
+  Empresa: <strong>{{ empresa.razon_social }}</strong><br>
+  Cuenta: <strong>{{ cuenta.codigo }} - {{ cuenta.nombre }}</strong>
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Sí, inhabilitar</button>
+  <a href="{% url 'cuentas_empresa_lista' %}">Cancelar</a>
+</form>
+
+{% endblock %}

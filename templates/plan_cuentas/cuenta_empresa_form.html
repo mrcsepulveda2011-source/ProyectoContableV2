@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>
+  {% if editando %}Editar{% else %}Crear{% endif %} cuenta — {{ empresa.razon_social }}
+</h1>
+
+<form method="post">
+  {% csrf_token %}
+
+  <p>
+    <label>Código</label><br>
+    <input type="text" name="codigo" value="{% if cuenta %}{{ cuenta.codigo }}{% endif %}" required>
+  </p>
+
+  <p>
+    <label>Nombre</label><br>
+    <input type="text" name="nombre" value="{% if cuenta %}{{ cuenta.nombre }}{% endif %}" required>
+  </p>
+
+  <p>
+    <label>Tipo</label><br>
+    <select name="tipo" required>
+      {% with t=cuenta.tipo %}
+      <option value="ACTIVO" {% if t == "ACTIVO" %}selected{% endif %}>Activo</option>
+      <option value="PASIVO" {% if t == "PASIVO" %}selected{% endif %}>Pasivo</option>
+      <option value="PATRIMONIO" {% if t == "PATRIMONIO" %}selected{% endif %}>Patrimonio</option>
+      <option value="INGRESO" {% if t == "INGRESO" %}selected{% endif %}>Ingreso</option>
+      <option value="GASTO" {% if t == "GASTO" %}selected{% endif %}>Gasto</option>
+      <option value="ORDEN" {% if t == "ORDEN" %}selected{% endif %}>Orden</option>
+      {% endwith %}
+    </select>
+  </p>
+
+  <p>
+    <label>Naturaleza</label><br>
+    <select name="naturaleza" required>
+      {% with n=cuenta.naturaleza %}
+      <option value="DEUDORA" {% if n == "DEUDORA" %}selected{% endif %}>Deudora</option>
+      <option value="ACREEDORA" {% if n == "ACREEDORA" %}selected{% endif %}>Acreedora</option>
+      {% endwith %}
+    </select>
+  </p>
+
+  <p>
+    <label>Nivel</label><br>
+    <input type="number" name="nivel" min="1" value="{% if cuenta %}{{ cuenta.nivel }}{% else %}1{% endif %}" required>
+  </p>
+
+  <p>
+    <label>Padre</label><br>
+    <select name="parent_id">
+      <option value="">— Sin padre —</option>
+      {% for p in padres %}
+        <option value="{{ p.id }}" {% if cuenta and cuenta.parent_id == p.id %}selected{% endif %}>
+          {{ p.codigo }} - {{ p.nombre }}
+        </option>
+      {% endfor %}
+    </select>
+  </p>
+
+  <hr>
+
+  <p><strong>Reglas de imputación / documentos</strong></p>
+
+  <p>
+    <label>
+      <input type="checkbox" name="usa_auxiliar"
+        {% if cuenta and cuenta.usa_auxiliar %}checked{% endif %}
+      >
+      Usa auxiliar (exige RUT auxiliar)
+    </label>
+  </p>
+
+  <p>
+    <label>
+      <input type="checkbox" name="requiere_tipo_documento"
+        {% if cuenta and cuenta.requiere_tipo_documento %}checked{% endif %}
+      >
+      Requiere tipo de documento
+    </label>
+  </p>
+
+  <p>
+    <label>
+      <input type="checkbox" name="requiere_numero_documento"
+        {% if cuenta and cuenta.requiere_numero_documento %}checked{% endif %}
+      >
+      Requiere número de documento
+    </label>
+  </p>
+
+  <hr>
+
+  <p>
+    <label>
+      <input type="checkbox" name="activa"
+        {% if cuenta %}
+          {% if cuenta.activa %}checked{% endif %}
+        {% else %}
+          checked
+        {% endif %}
+      >
+      Activa
+    </label>
+  </p>
+
+  <button type="submit">Guardar</button>
+  <a href="{% url 'cuentas_empresa_lista' %}">Cancelar</a>
+</form>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Eliminar cuenta</h1>
+
+<p>
+  Empresa: <strong>{{ empresa.razon_social }}</strong><br>
+  Cuenta: <strong>{{ cuenta.codigo }} - {{ cuenta.nombre }}</strong>
+</p>
+
+<p>
+  <strong>Ojo:</strong> solo se eliminará si no tiene subcuentas y no tiene movimientos.
+  Si no se puede, tendrás que inhabilitarla.
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Sí, eliminar</button>
+  <a href="{% url 'cuentas_empresa_lista' %}">Cancelar</a>
+</form>
+
+{% endblock %}

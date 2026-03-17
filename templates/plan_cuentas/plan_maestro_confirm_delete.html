@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Eliminar cuenta (Plantilla)</h2>
+
+  <p>
+    ¿Estás seguro que deseas eliminar la cuenta:<br>
+    <strong>{{ cuenta.codigo }} – {{ cuenta.nombre }}</strong>?
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button type="submit" style="color:red;">Sí, eliminar</button>
+    <a href="{% url 'plan_maestro_lista' %}">Cancelar</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Libro Diario</title>
+    <style>
+        body { font-family: Arial, sans-serif; font-size: 12px; }
+        h1 { margin-bottom: 5px; }
+        .acciones { margin: 10px 0; }
+        .acciones a {
+            display: inline-block;
+            padding: 6px 10px;
+            background: #444;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 12px;
+        }
+        .acciones a:hover { background: #222; }
+        table { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+        th, td { border: 1px solid #444; padding: 4px; }
+        th { background: #eee; }
+        .right { text-align: right; }
+        .center { text-align: center; }
+        .glosa { font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="acciones">
+    <a href="javascript:history.back()">← Volver</a>
+</div>
+
+<h1>Libro Diario</h1>
+<p>
+    Empresa: <strong>{{ empresa.razon_social }}</strong> ({{ empresa.rut }})
+</p>
+
+{% for comprobante in comprobantes %}
+    <table>
+        <tr>
+            <th colspan="6">
+                Comprobante Nº {{ comprobante.numero }} |
+                Fecha {{ comprobante.fecha }} |
+                Estado {{ comprobante.estado }}
+            </th>
+        </tr>
+        <tr>
+            <td colspan="6" class="glosa">
+                {{ comprobante.glosa }}
+            </td>
+        </tr>
+        <tr>
+            <th>Código</th>
+            <th>Cuenta</th>
+            <th>Auxiliar</th>
+            <th>Detalle</th>
+            <th class="right">Debe</th>
+            <th class="right">Haber</th>
+        </tr>
+
+        {% for linea in comprobante.lineas.all %}
+        <tr>
+            <td>{{ linea.cuenta.codigo }}</td>
+            <td>{{ linea.cuenta.nombre }}</td>
+            <td class="center">{{ linea.rut_auxiliar|default:"" }}</td>
+            <td>{{ linea.detalle }}</td>
+            <td class="right">
+                {% if linea.debe %}{{ linea.debe }}{% endif %}
+            </td>
+            <td class="right">
+                {% if linea.haber %}{{ linea.haber }}{% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+{% empty %}
+    <p>No hay comprobantes confirmados.</p>
+{% endfor %}
+
+<div class="acciones">
+    <a href="{% url 'menu_reportes' %}">← Volver a Reportes</a>
+</div>
+
+</body>
+</html>

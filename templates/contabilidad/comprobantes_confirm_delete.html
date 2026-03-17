@@ -1,0 +1,15 @@
+<h2>Eliminar comprobante</h2>
+
+<p>
+  Empresa: <b>{{ empresa.razon_social }}</b> ({{ empresa.rut }})
+</p>
+
+<p>
+  ¿Seguro que quieres eliminar el comprobante <b>#{{ comprobante.numero }}</b> del <b>{{ comprobante.fecha }}</b>?
+</p>
+
+<form method="post">
+  {% csrf_token %}
+  <button type="submit">Sí, eliminar</button>
+  <a href="{% url 'comprobantes_lista' %}">Cancelar</a>
+</form>

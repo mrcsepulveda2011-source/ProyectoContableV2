@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><title>{{ titulo }}</title></head>
+<body>
+  <h2>{{ titulo }}</h2>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar</button>
+    <a href="{% url 'home' %}">Cancelar</a>
+  </form>
+</body>
+</html>

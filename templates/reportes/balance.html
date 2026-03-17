@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Balance Tributario – 8 Columnas</h1>
+
+<p>
+    <strong>Empresa:</strong> {{ empresa.razon_social }} ({{ empresa.rut }})
+</p>
+
+<p>
+    <strong>Periodo:</strong> ______________________
+</p>
+
+<table style="width:100%; border-collapse: collapse; font-size: 12px;">
+    <thead>
+        <tr>
+            <th rowspan="2" style="border:1px solid #444;">Código</th>
+            <th rowspan="2" style="border:1px solid #444;">Cuenta</th>
+            <th colspan="2" style="border:1px solid #444;">Saldo Inicial</th>
+            <th colspan="2" style="border:1px solid #444;">Movimientos</th>
+            <th colspan="2" style="border:1px solid #444;">Saldo Final</th>
+        </tr>
+        <tr>
+            <th style="border:1px solid #444;">Deudor</th>
+            <th style="border:1px solid #444;">Acreedor</th>
+            <th style="border:1px solid #444;">Debe</th>
+            <th style="border:1px solid #444;">Haber</th>
+            <th style="border:1px solid #444;">Deudor</th>
+            <th style="border:1px solid #444;">Acreedor</th>
+        </tr>
+    </thead>
+    <tbody>
+
+        {% comment %}
+        Aquí irán las cuentas en el futuro:
+
+        {% for fila in balance %}
+            ...
+        {% endfor %}
+        {% endcomment %}
+
+        <tr>
+            <td style="border:1px solid #444;">—</td>
+            <td style="border:1px solid #444;">(Aún sin datos)</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+            <td style="border:1px solid #444; text-align:right;">0</td>
+        </tr>
+
+    </tbody>
+    <tfoot>
+        <tr>
+            <th colspan="2" style="border:1px solid #444; text-align:right;">
+                TOTALES
+            </th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+            <th style="border:1px solid #444; text-align:right;">0</th>
+        </tr>
+    </tfoot>
+</table>
+
+<p style="margin-top:20px;">
+    <a href="{% url 'menu_reportes' %}">← Volver a Reportes</a>
+</p>
+{% endblock %}
+

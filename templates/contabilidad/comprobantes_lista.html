@@ -1,0 +1,31 @@
+<h2>Comprobantes - {{ empresa.razon_social }} ({{ empresa.rut }})</h2>
+
+<p>
+  <a href="{% url 'comprobantes_nuevo' %}">+ Nuevo comprobante</a> |
+  <a href="{% url 'empresa_menu' %}">Volver al menú</a>
+</p>
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>N°</th><th>Fecha</th><th>Estado</th><th>Glosa</th><th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in comprobantes %}
+      <tr>
+        <td>{{ c.numero }}</td>
+        <td>{{ c.fecha }}</td>
+        <td>{{ c.get_estado_display }}</td>
+        <td>{{ c.glosa }}</td>
+        <td>
+          <a href="{% url 'comprobantes_editar' c.id %}">Editar</a> |
+          <a href="{% url 'comprobantes_eliminar' c.id %}">Eliminar</a> |
+          <a href="{% url 'comprobantes_imprimir' c.id %}" target="_blank">Imprimir</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="5">No hay comprobantes.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>

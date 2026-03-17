@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Editar auxiliar — {{ empresa.razon_social }}</h2>
+
+<p>
+  <strong>RUT:</strong> {{ auxe.auxiliar.rut }}
+</p>
+
+<form method="post">
+  {% csrf_token %}
+
+  <label>Razón social</label><br>
+  <input
+    type="text"
+    name="razon_social"
+    value="{{ auxe.auxiliar.razon_social }}"
+    style="width: 420px;"
+  ><br><br>
+
+  <label>Clasificación</label><br>
+  <select name="tipo">
+    {% for value, label in tipos %}
+      <option value="{{ value }}" {% if auxe.tipo == value %}selected{% endif %}>
+        {{ label }}
+      </option>
+    {% endfor %}
+  </select><br><br>
+
+  <label>
+    <input type="checkbox" name="activo" {% if auxe.activo %}checked{% endif %}>
+    Activo en esta empresa
+  </label><br><br>
+
+  <button type="submit">Guardar</button>
+  <a href="{% url 'sii_auxiliares_empresa' %}" style="margin-left: 10px;">
+    Volver
+  </a>
+</form>
+{% endblock %}

@@ -1,0 +1,7 @@
+Nro;Tipo Compra;RUT Proveedor;Razon Social;Folio;Fecha Docto;Fecha Recepcion;Fecha Acuse;Monto Exento;Monto Neto;Monto IVA Recuperable;Monto Iva No Recuperable;Codigo IVA No Rec.;Monto Total;Monto Neto Activo Fijo;IVA Activo Fijo;IVA uso Comun;Impto. Sin Derecho a Credito;IVA No Retenido;Tabacos Puros;Tabacos Cigarrillos;Tabacos Elaborados;NCE o NDE sobre Fact. de Compra;Codigo Otro Impuesto;Valor Otro Impuesto;Tasa Otro Impuesto
+1;Del Giro;76046889-4;MARTINEZ Y VALDIVIESO S.A;1038543;23/09/2025;23/09/2025 12:06:08;;0;2291982;435476;;;2727458;;;;;0;;;;0;;;;
+2;Del Giro;76262370-6;Comercializadora Zimex Ltda;6021;07/10/2025;07/10/2025 16:42:03;;0;1405937;267128;;;1673065;;;;;0;;;;0;;;;
+3;Del Giro;81290800-6;COMPAÑÍA AGROPECUARIA COPEVAL S.A.;6194177;20/10/2025;20/10/2025 11:03:08;;0;307309;58389;;;365698;;;;;0;;;;0;;;;
+4;Del Giro;81290800-6;COMPAÑÍA AGROPECUARIA COPEVAL S.A.;6194179;20/10/2025;20/10/2025 11:03:08;;0;4288878;814887;;;5103765;;;;;0;;;;0;;;;
+5;Del Giro;76411040-4;LIRA, GARNHAM Y COMPANIA LIMITADA;680054;20/10/2025;20/10/2025 13:41:35;;0;569854;108272;;;678126;;;;;0;;;;0;;;;
+6;Del Giro;81290800-6;COMPAÑÍA AGROPECUARIA COPEVAL S.A.;6194303;22/10/2025;22/10/2025 16:17:26;;0;633314;120330;;;753644;;;;;0;;;;0;;;;

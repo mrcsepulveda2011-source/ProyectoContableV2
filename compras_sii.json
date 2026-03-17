@@ -1,0 +1,13 @@
+[
+  {
+    "rut_proveedor": "76.123.456-7",
+    "razon_social": "Proveedor de Prueba SPA",
+    "tipo_documento": 33,
+    "folio": "1001",
+    "fecha_emision": "2026-01-15",
+    "neto": 100000,
+    "exento": 0,
+    "iva": 19000,
+    "total": 119000
+  }
+]

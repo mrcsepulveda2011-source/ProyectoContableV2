@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>Plan Maestro (Plantilla)</h2>
+
+  <p>
+    <a href="{% url 'home' %}">← Volver a Empresas</a> |
+    <a href="{% url 'plan_maestro_crear' %}">+ Agregar cuenta</a>
+  </p>
+
+  {% if cuentas %}
+    <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; width: 100%;">
+      <thead>
+        <tr>
+          <th style="text-align:left;">Código</th>
+          <th style="text-align:left;">Nombre</th>
+          <th style="text-align:left;">Tipo</th>
+          <th style="text-align:left;">Naturaleza</th>
+          <th style="text-align:center;">Nivel</th>
+          <th style="text-align:left;">Padre</th>
+          <th style="text-align:center;">Activa</th>
+          <th style="text-align:left;">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for c in cuentas %}
+          <tr>
+            <td>{{ c.codigo }}</td>
+            <td>{{ c.nombre }}</td>
+            <td>{{ c.tipo }}</td>
+            <td>{{ c.naturaleza }}</td>
+            <td style="text-align:center;">{{ c.nivel }}</td>
+            <td>{% if c.parent %}{{ c.parent.codigo }}{% endif %}</td>
+            <td style="text-align:center;">{% if c.activa %}Sí{% else %}No{% endif %}</td>
+            <td>
+              <a href="{% url 'plan_maestro_editar' c.id %}">Editar</a> |
+              <a href="{% url 'plan_maestro_eliminar' c.id %}">Eliminar</a>
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    <p style="margin-top:10px;">Total: <strong>{{ cuentas|length }}</strong></p>
+  {% else %}
+    <p>No hay cuentas plantilla.</p>
+  {% endif %}
+{% endblock %}

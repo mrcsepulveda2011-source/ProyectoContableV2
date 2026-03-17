@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}Sistema Contable{% endblock %}</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 0; }
+    header { border-bottom: 1px solid #e5e5e5; padding: 12px 16px; }
+    nav { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+    nav a { text-decoration: none; color: #111; }
+    main { padding: 16px; }
+
+    /* Dropdown simple con <details> */
+    details { position: relative; }
+    summary { cursor: pointer; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details[open] > summary { font-weight: 600; }
+    .dropdown {
+      position: absolute;
+      top: 28px;
+      left: 0;
+      min-width: 220px;
+      border: 1px solid #e5e5e5;
+      background: #fff;
+      padding: 8px;
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(0,0,0,.08);
+      z-index: 10;
+    }
+    .dropdown a, .dropdown span {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+    }
+    .dropdown a:hover { background: #f3f4f6; }
+    .muted { color: #6b7280; font-size: 12px; padding: 0 10px 6px; }
+  </style>
+</head>
+
+<body>
+  <header>
+    <nav>
+      <a href="/">Inicio</a>
+
+      <details>
+        <summary>Reportes ▾</summary>
+        <div class="dropdown">
+          <a href="{% url 'menu_reportes' %}">Menú de Reportes</a>
+          <a href="{% url 'libro_diario' %}">Libro Diario</a>
+          <div class="muted">Balance y otros: próximamente</div>
+        </div>
+      </details>
+
+      {% if request.session.empresa_id or request.session.empresa_activa_id or request.session.empresa_actual_id or request.session.empresa or request.session.empresa_activa %}
+      <details>
+        <summary>Maestros ▾</summary>
+        <div class="dropdown">
+          <a href="{% url 'sii:listado_rut_cuentas' %}">Auxiliares</a>
+          <div class="muted">Tipos de documento y otros: próximamente</div>
+        </div>
+      </details>
+      {% endif %}
+
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

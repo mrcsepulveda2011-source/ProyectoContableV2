@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de RUT</title>
+</head>
+<body>
+
+<h1>Listado de RUT</h1>
+
+<a href="/rut-cuentas/carga-masiva/">Carga masiva</a>
+
+<table border="1" cellpadding="5">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>RUT</th>
+            <th>Nombre</th>
+            <th>Cuenta contable</th>
+            <th>Activo</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for r in ruts %}
+        <tr>
+            <td>{{ r.id }}</td>
+            <td>{{ r.rut }}</td>
+            <td>{{ r.nombre }}</td>
+            <td>{{ r.cuenta_contable }}</td>
+            <td>{{ r.activo }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5">No hay RUT cargados</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+</body>
+</html>

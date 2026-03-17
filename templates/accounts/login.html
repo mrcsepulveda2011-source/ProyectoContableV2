@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Ingreso</title>
+</head>
+<body>
+  <h2>Ingreso</h2>
+
+  {% if error %}
+    <p style="color:red;">{{ error }}</p>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <div>
+      <label>RUT / Usuario</label><br>
+      <input name="username" required>
+    </div>
+    <br>
+    <div>
+      <label>Clave</label><br>
+      <input name="password" type="password" required>
+    </div>
+    <br>
+    <button type="submit">Entrar</button>
+  </form>
+</body>
+</html>

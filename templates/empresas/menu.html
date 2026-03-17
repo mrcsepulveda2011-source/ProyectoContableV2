@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Menú empresa</title>
+</head>
+<body>
+  <h2>Empresa: {{ empresa.razon_social }} ({{ empresa.rut }})</h2>
+
+  <p>
+    <a href="{% url 'empresa_salir' %}">Volver a empresas</a> |
+    <a href="{% url 'logout' %}">Salir</a>
+  </p>
+
+  <h3>Menú</h3>
+  <ul>
+    <li><a href="/contabilidad/comprobantes/">Comprobantes</a></li>
+    <li><a href="/documentos/">Documentos</a></li>
+    <li>
+      <a href="{% url 'cuentas_empresa_lista' %}">Plan de cuentas</a>
+    </li>
+    <li><a href="/reportes/">Reportes</a></li>
+  </ul>
+</body>
+</html>

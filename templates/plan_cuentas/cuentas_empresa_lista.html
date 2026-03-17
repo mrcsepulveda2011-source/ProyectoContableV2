@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Plan de cuentas — {{ empresa.razon_social }}</h1>
+
+<p>
+  <a href="{% url 'cuenta_empresa_crear' %}">+ Crear cuenta</a>
+</p>
+
+<table style="width:100%; border-collapse: collapse;">
+  <thead>
+    <tr>
+      <th style="border:1px solid #ccc; padding:6px;">Código</th>
+      <th style="border:1px solid #ccc; padding:6px;">Nombre</th>
+      <th style="border:1px solid #ccc; padding:6px;">Tipo</th>
+      <th style="border:1px solid #ccc; padding:6px;">Naturaleza</th>
+      <th style="border:1px solid #ccc; padding:6px;">Nivel</th>
+      <th style="border:1px solid #ccc; padding:6px;">Activa</th>
+      <th style="border:1px solid #ccc; padding:6px;">Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for c in cuentas %}
+      <tr>
+        <td style="border:1px solid #ccc; padding:6px;">{{ c.codigo }}</td>
+        <td style="border:1px solid #ccc; padding:6px;">{{ c.nombre }}</td>
+        <td style="border:1px solid #ccc; padding:6px;">{{ c.tipo }}</td>
+        <td style="border:1px solid #ccc; padding:6px;">{{ c.naturaleza }}</td>
+        <td style="border:1px solid #ccc; padding:6px;">{{ c.nivel }}</td>
+        <td style="border:1px solid #ccc; padding:6px;">{% if c.activa %}Sí{% else %}No{% endif %}</td>
+        <td style="border:1px solid #ccc; padding:6px; white-space:nowrap;">
+          <a href="{% url 'cuenta_empresa_editar' c.id %}">Editar</a>
+          |
+          <a href="{% url 'cuenta_empresa_inhabilitar' c.id %}">Inhabilitar</a>
+          |
+          <a href="{% url 'cuenta_empresa_eliminar' c.id %}">Eliminar</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr>
+        <td colspan="7" style="border:1px solid #ccc; padding:10px;">No hay cuentas.</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

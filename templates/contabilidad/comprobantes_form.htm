@@ -1,0 +1,48 @@
+@"
+<h2>Nuevo comprobante - {{ empresa.razon_social }} ({{ empresa.rut }})</h2>
+
+<p><a href="{% url 'comprobantes_lista' %}">Volver</a></p>
+
+<form method="post">
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Cabecera</legend>
+    {{ form.as_p }}
+  </fieldset>
+
+  <fieldset>
+    <legend>Líneas (Debe/Haber)</legend>
+
+    {% if formset.non_form_errors %}
+      <div style="color:red;">
+        {{ formset.non_form_errors }}
+      </div>
+    {% endif %}
+
+    {{ formset.management_form }}
+
+    <table border="1" cellpadding="6">
+      <thead>
+        <tr>
+          <th>Cuenta</th><th>Debe</th><th>Haber</th><th>RUT Aux</th><th>Detalle</th><th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in formset %}
+          <tr>
+            <td>{{ f.cuenta }} {{ f.cuenta.errors }}</td>
+            <td>{{ f.debe }} {{ f.debe.errors }}</td>
+            <td>{{ f.haber }} {{ f.haber.errors }}</td>
+            <td>{{ f.rut_auxiliar }} {{ f.rut_auxiliar.errors }}</td>
+            <td>{{ f.detalle }} {{ f.detalle.errors }}</td>
+            <td>{{ f.DELETE }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </fieldset>
+
+  <button type="submit">Guardar (Borrador)</button>
+</form>
+"@ | Set-Content -Encoding UTF8 .\templates\contabilidad\comprobantes_form.html

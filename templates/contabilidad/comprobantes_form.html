@@ -1,0 +1,94 @@
+<h2>
+  {% if editando %}Comprobante #{{ comprobante.numero }}{% else %}Nuevo comprobante{% endif %}
+  - {{ empresa.razon_social }} ({{ empresa.rut }})
+</h2>
+
+<p>
+  <a href="{% url 'comprobantes_lista' %}">← Volver al listado</a>
+</p>
+
+{% if editando %}
+  <p><b>Estado:</b> {{ comprobante.get_estado_display }} ({{ comprobante.estado }})</p>
+
+  <div style="margin: 10px 0; padding: 10px; border: 1px solid #ccc;">
+    <b>Acciones rápidas:</b>
+    |
+    <a href="{% url 'comprobantes_imprimir' comprobante.id %}" target="_blank">Imprimir</a>
+    |
+    <a href="{% url 'comprobantes_eliminar' comprobante.id %}">Eliminar</a>
+    |
+    {% if comprobante.estado != "confirmado" %}
+      <form method="post" action="{% url 'comprobantes_confirmar' comprobante.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Confirmar</button>
+      </form>
+    {% else %}
+      <form method="post" action="{% url 'comprobantes_volver_borrador' comprobante.id %}" style="display:inline;">
+        {% csrf_token %}
+        <button type="submit">Volver a borrador</button>
+      </form>
+    {% endif %}
+  </div>
+{% endif %}
+
+{% if form.errors %}
+  <div style="color:red; font-weight:bold;">
+    Errores en cabecera: {{ form.errors }}
+  </div>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+
+  <fieldset>
+    <legend>Cabecera</legend>
+    {{ form.as_p }}
+  </fieldset>
+
+  <fieldset>
+    <legend>Líneas (Debe/Haber)</legend>
+
+    {% if formset.non_form_errors %}
+      <div style="color:red; font-weight:bold;">
+        {{ formset.non_form_errors }}
+      </div>
+    {% endif %}
+
+    {{ formset.management_form }}
+
+    <table border="1" cellpadding="6" cellspacing="0">
+      <thead>
+        <tr>
+          <th>Cuenta</th>
+          <th>Debe</th>
+          <th>Haber</th>
+          <th>Auxiliar</th>
+          <th>Tipo Doc</th>
+          <th>N° Doc</th>
+          <th>Detalle</th>
+          <th>Eliminar</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in formset %}
+          <tr>
+            <td>{{ f.cuenta }} {{ f.cuenta.errors }}</td>
+            <td>{{ f.debe }} {{ f.debe.errors }}</td>
+            <td>{{ f.haber }} {{ f.haber.errors }}</td>
+
+            <td>{{ f.auxiliar_empresa }} {{ f.auxiliar_empresa.errors }}</td>
+            <td>{{ f.tipo_documento }} {{ f.tipo_documento.errors }}</td>
+            <td>{{ f.numero_documento }} {{ f.numero_documento.errors }}</td>
+
+            <td>{{ f.detalle }} {{ f.detalle.errors }}</td>
+            <td>{{ f.DELETE }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </fieldset>
+
+  <div style="margin-top: 12px;">
+    <button type="submit">Guardar cambios</button>
+  </div>
+</form>

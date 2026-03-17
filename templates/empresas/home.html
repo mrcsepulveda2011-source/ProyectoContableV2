@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Empresas</title>
+</head>
+<body>
+  <h2>Empresas</h2>
+
+  <p>
+    <a href="{% url 'empresa_crear' %}">Agregar empresa</a> |
+    <a href="{% url 'plan_maestro_lista' %}">Plan Maestro (Plantilla)</a> |
+    <a href="{% url 'logout' %}">Salir</a>
+  </p>
+
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>RUT</th>
+      <th>Razón social</th>
+      <th>Acciones</th>
+    </tr>
+    {% for e in empresas %}
+      <tr>
+        <td>{{ e.rut }}</td>
+        <td>{{ e.razon_social }}</td>
+        <td>
+          <a href="{% url 'empresa_entrar' e.id %}">Entrar</a> |
+          <a href="{% url 'empresa_editar' e.id %}">Editar</a> |
+          <a href="{% url 'empresa_eliminar' e.id %}">Eliminar</a> |
+          <a href="#">Imprimir</a>
+        </td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="3">No hay empresas creadas.</td></tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

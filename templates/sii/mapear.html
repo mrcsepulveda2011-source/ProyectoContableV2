@@ -1,0 +1,101 @@
+{% load dict_extras %}
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Mapeo de Campos SII</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+    }
+
+    .menu {
+      margin-bottom: 20px;
+    }
+
+    .boton-link,
+    button {
+      display: inline-block;
+      padding: 6px 10px;
+      background: #eee;
+      border: 1px solid #999;
+      text-decoration: none;
+      color: #000;
+      margin-right: 6px;
+      cursor: pointer;
+    }
+
+    table {
+      border-collapse: collapse;
+    }
+
+    th, td {
+      border: 1px solid #ccc;
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="menu">
+  <a class="boton-link" href="/sii/">Volver a lista</a>
+  <a class="boton-link" href="/sii/upload/">Subir otro CSV</a>
+</div>
+
+<h1>Mapeo de Campos – Archivo {{ archivo.id }}</h1>
+<p><b>Empresa:</b> {{ archivo.empresa }}</p>
+<p><b>Tipo:</b> {{ archivo.tipo }}</p>
+
+{% if messages %}
+  <ul>
+    {% for m in messages %}
+      <li>{{ m }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+{% if not headers %}
+  <p><b>Ojo:</b> este archivo no tiene headers detectados. Revisa el CSV.</p>
+{% endif %}
+
+<form method="post">
+  {% csrf_token %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>Campo interno</th>
+        <th>Obligatorio</th>
+        <th>Columna CSV</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for campo in campos %}
+        {% with seleccionado=mapeos|get_item:campo.id %}
+        {% with sugerido=sugeridos|get_item:campo.id %}
+        <tr>
+          <td>{{ campo.nombre }}</td>
+          <td>{% if campo.obligatorio %}✔{% else %}-{% endif %}</td>
+          <td>
+            <select name="campo_{{ campo.id }}">
+              <option value="" {% if not seleccionado %}selected{% endif %}>-- sin mapear --</option>
+              {% for h in headers %}
+                <option value="{{ h }}" {% if seleccionado == h %}selected{% endif %}>
+                  {{ h }}{% if sugerido == h %} (sugerido){% endif %}
+                </option>
+              {% endfor %}
+            </select>
+          </td>
+        </tr>
+        {% endwith %}
+        {% endwith %}
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <br />
+  <button type="submit">Guardar mapeo</button>
+</form>
+
+</body>
+</html>

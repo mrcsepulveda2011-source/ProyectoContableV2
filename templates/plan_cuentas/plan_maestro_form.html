@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <h2>
+    {% if editando %}Editar cuenta (Plantilla){% else %}Agregar cuenta (Plantilla){% endif %}
+  </h2>
+
+  <p>
+    <a href="{% url 'plan_maestro_lista' %}">← Volver al Plan Maestro</a>
+  </p>
+
+  <form method="post">
+    {% csrf_token %}
+
+    <div style="margin: 8px 0;">
+      <label>Código</label><br>
+      <input type="text" name="codigo" value="{% if cuenta %}{{ cuenta.codigo }}{% endif %}" required>
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>Nombre</label><br>
+      <input type="text" name="nombre" value="{% if cuenta %}{{ cuenta.nombre }}{% endif %}" required style="width: 420px;">
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>Tipo</label><br>
+      <select name="tipo" required>
+        <option value="">-- seleccionar --</option>
+        <option value="ACTIVO" {% if cuenta and cuenta.tipo == "ACTIVO" %}selected{% endif %}>Activo</option>
+        <option value="PASIVO" {% if cuenta and cuenta.tipo == "PASIVO" %}selected{% endif %}>Pasivo</option>
+        <option value="PATRIMONIO" {% if cuenta and cuenta.tipo == "PATRIMONIO" %}selected{% endif %}>Patrimonio</option>
+        <option value="INGRESO" {% if cuenta and cuenta.tipo == "INGRESO" %}selected{% endif %}>Ingreso</option>
+        <option value="GASTO" {% if cuenta and cuenta.tipo == "GASTO" %}selected{% endif %}>Gasto</option>
+        <option value="ORDEN" {% if cuenta and cuenta.tipo == "ORDEN" %}selected{% endif %}>Orden</option>
+      </select>
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>Naturaleza</label><br>
+      <select name="naturaleza" required>
+        <option value="">-- seleccionar --</option>
+        <option value="DEUDORA" {% if cuenta and cuenta.naturaleza == "DEUDORA" %}selected{% endif %}>Deudora</option>
+        <option value="ACREEDORA" {% if cuenta and cuenta.naturaleza == "ACREEDORA" %}selected{% endif %}>Acreedora</option>
+      </select>
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>Nivel</label><br>
+      <input type="number" name="nivel" min="1" value="{% if cuenta %}{{ cuenta.nivel }}{% else %}1{% endif %}" required>
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>Padre (opcional)</label><br>
+      <select name="parent_id">
+        <option value="">-- sin padre --</option>
+        {% for p in padres %}
+          <option value="{{ p.id }}"
+            {% if cuenta and cuenta.parent and cuenta.parent.id == p.id %}selected{% endif %}>
+            {{ p.codigo }} - {{ p.nombre }}
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div style="margin: 8px 0;">
+      <label>
+        <input type="checkbox" name="activa" {% if cuenta %}{% if cuenta.activa %}checked{% endif %}{% else %}checked{% endif %}>
+        Activa
+      </label>
+    </div>
+
+    <button type="submit">
+      {% if editando %}Guardar cambios{% else %}Crear cuenta{% endif %}
+    </button>
+  </form>
+{% endblock %}
