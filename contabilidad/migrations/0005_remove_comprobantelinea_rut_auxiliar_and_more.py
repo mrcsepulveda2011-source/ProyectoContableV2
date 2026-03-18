@@ -7,9 +7,9 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-    ('contabilidad', '0004_comprobantelinea_numero_documento_and_more'),
-   
-]
+        ('contabilidad', '0004_comprobantelinea_numero_documento_and_more'),
+        ('empresas', '0001_initial'),
+    ]
 
     operations = [
         migrations.RemoveField(
@@ -24,7 +24,7 @@ class Migration(migrations.Migration):
                 null=True,
                 on_delete=django.db.models.deletion.PROTECT,
                 related_name='lineas_contables',
-                to='sii.auxiliarempresa',
+                to='empresas.auxiliarempresa',
             ),
         ),
         migrations.AlterField(
@@ -35,7 +35,7 @@ class Migration(migrations.Migration):
                 null=True,
                 on_delete=django.db.models.deletion.PROTECT,
                 related_name='lineas_contables',
-                to='sii.tipodocumento',
+                to='empresas.tipodocumentoempresa',
             ),
         ),
     ]
